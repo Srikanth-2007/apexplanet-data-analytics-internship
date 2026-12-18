@@ -25,7 +25,7 @@ text_columns = [
 ]
 
 for column in text_columns:
-    df[column] = df[column].astype("string").str.strip()
+ df[column] = df[column].astype("string").str.strip()
 
 # Convert dates and record missingness before filling values.
 df["Order_Date"] = pd.to_datetime(df["Order_Date"], errors="coerce")
