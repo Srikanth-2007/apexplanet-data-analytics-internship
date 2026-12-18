@@ -1,0 +1,21 @@
+Column,Description,Data_Type,Business_Relevance
+Order_ID,Transaction/order identifier supplied in the source data,Text,Identify and track an order; duplicates require review.
+Order_Date,Date on which the order was recorded,Date,Supports time-based sales analysis.
+Customer_ID,Identifier assigned to a customer,Text,Supports customer-level grouping.
+Customer_Name,Customer display name or label,Text,Provides a readable customer reference.
+Age,Customer age in years; missing values filled with source median (41),Integer,Can support customer age segmentation; imputed values are flagged.
+Gender,Customer gender category as recorded,Category,Can support descriptive customer segmentation.
+City,Customer/order city as recorded; missing values labelled Unknown,Category,Supports geographic analysis; unknown entries are flagged.
+Product,Product purchased,Category,Supports product-level sales analysis.
+Category,Broader product category,Category,Supports category-level performance analysis.
+Quantity,Number of units in the order,Integer,Used to understand volume and calculate sales.
+Unit_Price,Price per unit in source currency; currency not specified in source,Decimal,Used with quantity to validate Total_Sales.
+Total_Sales,Recorded total sales value for the transaction; currency not specified,Decimal,Primary transaction value for sales analysis.
+Age_Was_Missing,True when Age was missing in the original source row,Boolean,Maintains transparency about age imputation.
+City_Was_Missing,True when City was missing in the original source row,Boolean,Maintains transparency about unknown city values.
+Order_ID_Duplicate_Flag,True when Order_ID occurs on more than one row,Boolean,Flags conflicting identifiers for source-data review.
+Sales_Formula_Mismatch_Flag,True when Quantity multiplied by Unit_Price differs from Total_Sales by more than 0.01,Boolean,Highlights arithmetic inconsistencies.
+Total_Sales_IQR_Outlier_Flag,True when Total_Sales falls outside the 1.5×IQR bounds,Boolean,Flags unusual sales values for investigation; does not imply an error.
+Order_Year,Year extracted from Order_Date,Integer,Supports annual grouping.
+Order_Month,Month number extracted from Order_Date,Integer,Supports monthly grouping and sorting.
+Order_Month_Name,Month name extracted from Order_Date,Text,Readable monthly grouping label.
